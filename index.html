@@ -1,197 +1,210 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>My Rules</title>
-<meta name="claude:search" content="A daily habit tracker for a self-improvement routine. Tick five daily prayers with tahajjud, a home bodyweight workout by weekday, walking steps, water, protein and sleep, plus three daily tasks. Shows streak, weekly score and a bodyweight log. Malayalam labels.">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0f766e"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALPHA</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#340002">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f5f1;--card:#fff;--tx:#1b1b1b;--mut:#6b6b6b;--ac:#0f766e;--ac2:#e6f4f1;--bd:#e3e1da}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121413;--card:#1c1f1e;--tx:#ececec;--mut:#9a9f9d;--ac:#2dd4bf;--ac2:#16322e;--bd:#2d3230}}
-:root[data-theme="dark"]{--bg:#121413;--card:#1c1f1e;--tx:#ececec;--mut:#9a9f9d;--ac:#2dd4bf;--ac2:#16322e;--bd:#2d3230}
+:root{box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px);--bg:#340002;--card:#4a0608;--tx:#ffffff;--mut:#d6aeae;--ac:#ffffff;--onac:#340002;--gold:#ffffff;--ac2:#610e10;--bd:#781a1c;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Malayalam",sans-serif;max-width:560px;margin:0 auto;padding:12px 14px 90px}
-h1{font-size:20px;margin:6px 0 2px}
-.sub{color:var(--mut);font-size:13px;margin-bottom:10px}
+body{margin:0 auto;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:560px;padding:0 14px 90px}
+.top{margin:0 -14px 14px;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 14px;background:linear-gradient(160deg,#4a0608,#340002);border-bottom:2px solid #fff;color:#fff;display:flex;align-items:center;gap:14px}.top .sub{color:#e5c4c4}.top img{width:54px;height:54px;border-radius:12px}
+h1{font-size:32px;letter-spacing:8px;margin:0;font-weight:800;color:#fff}
+.sub{color:var(--mut);font-size:13px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
-.card h2{font-size:15px;margin:0 0 8px}
+.card h2{font-size:15px;margin:0 0 8px;letter-spacing:.3px}
 .row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px solid var(--bd);font-size:15px}
 .row:first-of-type{border-top:0}
 .row input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);flex:none}
 .row label{flex:1}
 .row.done label{text-decoration:line-through;color:var(--mut)}
 .bar{height:10px;background:var(--ac2);border-radius:8px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--gold));width:0;transition:width .3s}
 .stats{display:flex;gap:8px;margin-bottom:12px}
 .stat{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;text-align:center}
 .stat b{font-size:22px;display:block;color:var(--ac)}
 .stat span{font-size:12px;color:var(--mut)}
 input[type=number],input[type=text]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:15px}
-button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px}
-.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);max-width:560px;margin:0 auto}
-.nav button{flex:1;background:none;color:var(--mut);border-radius:0;padding:14px 2px;font-size:13px}
-.nav button.on{color:var(--ac);font-weight:700}
+button{background:var(--ac);color:var(--onac);border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600}
+.btn2{background:var(--ac2);color:var(--tx);border:1px solid var(--bd);font-weight:500}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom,0px);max-width:560px;margin:0 auto}
+.nav button{flex:1;background:none;color:var(--mut);border-radius:0;padding:14px 2px;font-size:13px;font-weight:500}
+.nav button.on{color:var(--ac);font-weight:800;box-shadow:inset 0 3px 0 var(--gold)}
 .hide{display:none}
-.btn2{background:var(--ac2);color:var(--ac);border:1px solid var(--bd)}
-.big{font-size:44px;font-weight:700;text-align:center;letter-spacing:2px;margin:4px 0}
-.two{display:flex;gap:8px;margin-top:6px}.two button{flex:1}
-#reader{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
-#reader .hd{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--bd)}
-#reader .hd b{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#rBody{flex:1;overflow:auto;padding:16px 18px 60px;white-space:pre-wrap;line-height:1.95;max-width:640px;margin:0 auto;width:100%}
-.bk{display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--bd);font-size:14px}
-.bk span{flex:1;overflow:hidden;text-overflow:ellipsis}
-textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:15px}
-.ex{font-size:14px;padding:6px 0;border-top:1px solid var(--bd)}
+.ex{font-size:14px;padding:7px 0;border-top:1px solid var(--bd)}
 .days{display:flex;gap:4px;margin-top:6px}
 .d{flex:1;text-align:center;font-size:11px;color:var(--mut)}
 .d i{display:block;height:34px;border-radius:6px;background:var(--ac2);margin-bottom:3px;position:relative;overflow:hidden}
 .d i u{position:absolute;bottom:0;left:0;right:0;background:var(--ac)}
 .w{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-top:1px solid var(--bd)}
+.big{font-size:44px;font-weight:800;text-align:center;letter-spacing:2px;margin:4px 0}
+.two{display:flex;gap:8px;margin-top:6px}.two button{flex:1}
+.bk{display:flex;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--bd);font-size:14px}
+.bk span{flex:1;overflow:hidden;text-overflow:ellipsis}
+textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:15px}
+#reader{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+#reader .hd{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:2px solid var(--gold)}
+#reader .hd b{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#rBody{flex:1;overflow:auto;padding:16px 18px 60px;white-space:pre-wrap;line-height:1.95;max-width:640px;margin:0 auto;width:100%}
+.lnk{display:block;text-align:center;text-decoration:none;background:var(--ac2);color:var(--ac);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-top:8px;font-weight:700;font-size:15px}.lnk small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:2px}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin:6px 0 14px;letter-spacing:2px}
 </style>
 </head>
 <body>
-<h1>🛡️ My Rules</h1>
-<div class="sub" id="date"></div>
+<div class="top"><img src="icon-192.png" alt=""><div><h1>ALPHA</h1><div class="sub" id="date"></div></div></div>
 
 <div id="tab-today">
   <div class="stats">
-    <div class="stat"><b id="sStreak">0</b><span>സ്ട്രീക്ക് 🔥</span></div>
-    <div class="stat"><b id="sToday">0%</b><span>ഇന്ന്</span></div>
-    <div class="stat"><b id="sWeek">0%</b><span>ഈ ആഴ്ച</span></div>
+    <div class="stat"><b id="sStreak">0</b><span>Streak 🔥</span></div>
+    <div class="stat"><b id="sToday">0%</b><span>Today</span></div>
+    <div class="stat"><b id="sWeek">0%</b><span>This week</span></div>
   </div>
   <div class="card"><div class="bar"><i id="bar"></i></div></div>
-  <div class="card"><h2>🕌 നിസ്കാരം</h2><div id="prayers"></div></div>
-  <div class="card"><h2>💪 ശരീരം</h2><div id="body"></div>
+  <div class="card"><h2>🕌 Prayers</h2><div id="prayers"></div></div>
+  <div class="card"><h2>💪 Body</h2><div id="body"></div>
     <div style="margin-top:8px;font-size:13px;color:var(--mut)" id="todayPlan"></div></div>
-  <div class="card"><h2>📵 ഫോൺ ഡിറ്റോക്സ്</h2><div id="phone"></div><div style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px">ഇന്നത്തെ സ്ക്രീൻ ടൈം (മിനിറ്റ്): <input type="number" id="stIn" style="width:100px" placeholder="min"></div></div>
-  <div class="card"><h2>⏱ ഫോക്കസ് ടൈമർ</h2>
-    <div class="sub" id="ftM" style="text-align:center;margin:0">ഫോക്കസ് 25 മിനിറ്റ്</div>
+  <div class="card"><h2>📵 Phone Detox</h2><div id="phone"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px">Screen time today (min): <input type="number" id="stIn" style="width:100px" placeholder="min"></div></div>
+  <div class="card"><h2>⏱ Focus Timer</h2>
+    <div class="sub" id="ftM" style="text-align:center">Focus 25 min</div>
     <div class="big" id="ftT">25:00</div>
-    <div class="two"><button id="ftB">തുടങ്ങുക</button><button id="ftR2" class="btn2">റീസെറ്റ്</button></div>
+    <div class="two"><button id="ftB">Start</button><button id="ftR2" class="btn2">Reset</button></div>
     <div class="sub" id="ftR" style="margin-top:8px"></div>
-    <div class="two"><button id="ugB" class="btn2">തോന്നി, എടുത്തില്ല ✅</button><button id="gvB" class="btn2">ഫോൺ എടുത്തു</button></div>
+    <div class="two"><button id="ugB" class="btn2">Urge came, resisted ✅</button><button id="gvB" class="btn2">Picked up phone</button></div>
     <div class="sub" id="ugC" style="margin-top:8px"></div>
-    <input type="text" id="fpIn" placeholder="ഇന്നത്തെ ഫ്രീ ടൈം പ്ലാൻ (ഉദാ: 7ന് നടത്തം, 8ന് യൂട്യൂബ് 45 മിനിറ്റ്)" style="margin-top:6px">
+    <input type="text" id="fpIn" placeholder="Today's free-time plan (e.g. 7pm walk, 8pm YouTube 45 min)" style="margin-top:6px">
   </div>
-  <div class="card"><h2>🧠 ഇന്നത്തെ 3 ടാസ്ക്</h2><div id="tasks"></div></div>
-  <div class="card"><h2>ഈ ആഴ്ച</h2><div class="days" id="days"></div></div>
+  <div class="card"><h2>🎯 Today's 3 Tasks</h2><div id="tasks"></div></div>
+  <div class="card"><h2>This Week</h2><div class="days" id="days"></div></div>
+  <div class="foot">HALA MADRID</div>
 </div>
 
 <div id="tab-plan" class="hide">
-  <div class="card"><h2>റൂം വർക്കൗട്ട് പ്ലാൻ</h2><div id="plan"></div></div>
-  <div class="card"><h2>നിയമങ്ങൾ</h2>
-    <div class="ex">ഓരോ ആഴ്ചയും ഒരു റെപ്പ് / 5 സെക്കൻഡ് കൂട്ടുക.</div>
-    <div class="ex">സെറ്റുകൾക്കിടയിൽ 60–90 സെക്കൻഡ് റെസ്റ്റ്.</div>
-    <div class="ex">വേദന വന്നാൽ നിർത്തുക; വാം അപ്പ് 5 മിനിറ്റ് നിർബന്ധം.</div>
-    <div class="ex">പ്രോട്ടീൻ: മുട്ട, ചിക്കൻ, ചെറുപയർ, തൈര്. 7–8 മണിക്കൂർ ഉറക്കം.</div>
+  <div class="card"><h2>Home Workout Plan</h2><div id="plan"></div></div>
+  <div class="card"><h2>Rules</h2>
+    <div class="ex">Add one rep or 5 seconds every week.</div>
+    <div class="ex">Rest 60–90 seconds between sets.</div>
+    <div class="ex">5-minute warm-up is a must. Stop if anything hurts.</div>
+    <div class="ex">Protein: eggs, chicken, chickpeas, curd. Sleep 7–8 hours.</div>
   </div>
 </div>
 
 <div id="tab-detox" class="hide">
-  <div class="card"><h2>ഫോൺ അഡിക്ഷൻ മാറ്റാൻ</h2>
-    <div class="ex"><b>1. ട്രിഗർ കണ്ടുപിടിക്കുക:</b> ബോറടി, ഒറ്റയ്ക്കിരിക്കൽ, ഉറങ്ങും മുമ്പ്, വിഷമം - ഏത് സമയത്താണ് കൂടുതൽ എടുക്കുന്നത് എന്ന് എഴുതുക.</div>
-    <div class="ex"><b>2. ഫോൺ ചെറുതാക്കുക:</b> നോട്ടിഫിക്കേഷൻ ഓഫ് (കോൾ, WhatsApp, ബിസിനസ് മാത്രം ഓൺ). ഹോം സ്ക്രീനിൽ നിന്ന് Instagram/YouTube മാറ്റുക. ഗ്രേസ്കെയിൽ മോഡ് ഓൺ ആക്കുക.</div>
-    <div class="ex"><b>3. ആപ്പ് ലിമിറ്റ്:</b> Screen Time / Digital Wellbeing-ൽ Instagram, YouTube, Facebook-ന് ദിവസം 45–60 മിനിറ്റ് ടൈമർ വെക്കുക.</div>
-    <div class="ex"><b>4. ബെഡ്റൂം റൂൾ:</b> ഫോൺ ബെഡിൽ നിന്ന് ദൂരെ ചാർജ് ചെയ്യുക. അലാറത്തിന് ഒരു ചെറിയ അലാറം ക്ലോക്ക് വാങ്ങാം.</div>
-    <div class="ex"><b>5. പകരം ശീലം:</b> സ്ക്രോൾ ചെയ്യാൻ തോന്നിയാൽ 10 പുഷ്അപ്പ് / വുളു ചെയ്ത് 2 റക്അത്ത് / 5 മിനിറ്റ് നടത്തം. ശൂന്യത നികത്തിയില്ലെങ്കിൽ ശീലം തിരിച്ചുവരും.</div>
-    <div class="ex"><b>6. ജോലിക്കുള്ള ഉപയോഗം വേറെ:</b> റീൽസ് എഡിറ്റിംഗ്, പേജ്, ബിസിനസ് ഇവക്ക് ദിവസം നിശ്ചിത സമയം (ഉദാ: 1 മണിക്കൂർ) വെച്ച് ആ സമയം മാത്രം ചെയ്യുക.</div>
-    <div class="ex"><b>7. ആഴ്ച ലക്ഷ്യം:</b> ആഴ്ച 1: ഇപ്പോഴത്തെ സ്ക്രീൻ ടൈമിൽ നിന്ന് 20% കുറയ്ക്കുക. ആഴ്ച 2: 40%. ആഴ്ച 4: ദിവസം 2–3 മണിക്കൂറിൽ താഴെ.</div>
-    <div class="ex"><b>8. വീണാൽ:</b> ഒരു ദിവസം പിഴച്ചാൽ പിറ്റേന്ന് വീണ്ടും തുടങ്ങുക, പൂർണ്ണത വേണ്ട, തുടർച്ച മതി.</div>
-  </div></div>
+  <div class="card"><h2>Beating Phone Addiction</h2>
+    <div class="ex"><b>1. Find your triggers:</b> boredom, loneliness, bedtime, low mood. Write down when you pick up the phone the most.</div>
+    <div class="ex"><b>2. Make the phone boring:</b> turn off notifications (keep calls, WhatsApp, business). Remove Instagram/YouTube from the home screen. Turn on grayscale.</div>
+    <div class="ex"><b>3. App limits:</b> set a 45–60 min daily limit for Instagram, YouTube and Facebook in Screen Time / Digital Wellbeing.</div>
+    <div class="ex"><b>4. Bedroom rule:</b> charge the phone away from your bed. Use a small alarm clock.</div>
+    <div class="ex"><b>5. Replace the habit:</b> when you feel like scrolling, do 10 push-ups, wudu + 2 rakat, or a 5-minute walk. An empty gap brings the habit back.</div>
+    <div class="ex"><b>6. Work use is separate:</b> reels editing, pages and business get a fixed time block (e.g. 1 hour). Only that time.</div>
+    <div class="ex"><b>7. Weekly targets:</b> Week 1: cut 20% of current screen time. Week 2: 40%. Week 4: under 2–3 hours a day.</div>
+    <div class="ex"><b>8. If you slip:</b> start again the next day. Consistency beats perfection.</div>
+  </div>
+</div>
+
 <div id="tab-books" class="hide">
-  <div class="card"><h2>📚 എൻ്റെ പുസ്തകങ്ങൾ</h2>
-    <div class="sub">.txt ഫയൽ ആപ്പിനുള്ളിൽ തന്നെ വായിക്കാം (ഫോണ്ട് വലുപ്പം മാറ്റാം, എവിടെ വരെ വായിച്ചു എന്ന് സേവ് ആകും). PDF / EPUB സേവ് ചെയ്ത് ഫോണിലെ റീഡറിൽ തുറക്കാം.</div>
-    <input type="file" id="bkFile" accept=".txt,.pdf,.epub,text/plain,application/pdf,application/epub+zip">
+  <div class="card"><h2>🔎 Find Malayalam Books (free)</h2>
+    <div class="sub">Open a site, download a book (PDF / EPUB / TXT), then come back here and tap Add Book.</div>
+    <a class="lnk" href="https://books.sayahna.org" target="_blank" rel="noopener">Sayahna Books<small>Free Malayalam books, PDF downloads</small></a>
+    <a class="lnk" href="https://ml.wikisource.org" target="_blank" rel="noopener">Malayalam Wikisource<small>Classics, poems, novels (copy text and paste below)</small></a>
+    <a class="lnk" href="https://archive.org/search?query=language%3AMalayalam&sort=-downloads" target="_blank" rel="noopener">Internet Archive<small>Malayalam books, free to download</small></a>
+  </div>
+  <div class="card"><h2>📚 My Books</h2>
+    <div class="sub">Add a .txt file to read inside the app (font size and reading position are saved). PDF and EPUB are stored and opened in your phone's reader.</div>
+    <button id="bkAdd" style="margin-top:8px;width:100%">＋ Add Book (from phone)</button><input type="file" id="bkFile" accept=".txt,.pdf,.epub,text/plain,application/pdf,application/epub+zip" style="display:none">
     <div class="sub" id="bkMsg" style="margin-top:6px"></div>
     <div id="bkList"></div>
   </div>
-  <div class="card"><h2>ടെക്സ്റ്റ് പേസ്റ്റ് ചെയ്ത് ചേർക്കുക</h2>
-    <input type="text" id="pTitle" placeholder="പുസ്തകത്തിൻ്റെ / അധ്യായത്തിൻ്റെ പേര്" style="margin-bottom:6px">
-    <textarea id="pText" placeholder="ഇവിടെ പേസ്റ്റ് ചെയ്യുക (ഉദാ: ml.wikisource.org-ൽ നിന്ന്)"></textarea>
-    <div style="margin-top:6px"><button id="pBtn">ചേർക്കുക</button></div>
+  <div class="card"><h2>Paste text</h2>
+    <input type="text" id="pTitle" placeholder="Book / chapter title" style="margin-bottom:6px">
+    <textarea id="pText" placeholder="Paste text here (e.g. from ml.wikisource.org)"></textarea>
+    <div style="margin-top:6px"><button id="pBtn">Add</button></div>
   </div>
 </div>
-<div id="reader"><div class="hd"><button id="rX" class="btn2">✕</button><b id="rT"></b><button id="rM" class="btn2">A-</button><button id="rP" class="btn2">A+</button></div><div id="rBody"></div></div>
+
 <div id="tab-weight" class="hide">
-  <div class="card"><h2>ബോഡി വെയ്റ്റ് (kg)</h2>
-    <div style="display:flex;gap:8px"><input type="number" id="wIn" step="0.1" placeholder="ഉദാ: 72.5"><button id="wBtn">ചേർക്കുക</button></div>
+  <div class="card"><h2>Body Weight (kg)</h2>
+    <div style="display:flex;gap:8px"><input type="number" id="wIn" step="0.1" placeholder="e.g. 72.5"><button id="wBtn">Add</button></div>
     <div id="wList" style="margin-top:10px"></div>
   </div>
 </div>
 
+<div id="reader"><div class="hd"><button id="rX" class="btn2">✕</button><b id="rT"></b><button id="rM" class="btn2">A-</button><button id="rP" class="btn2">A+</button></div><div id="rBody"></div></div>
+
 <div class="nav">
-  <button data-t="today" class="on">ഇന്ന്</button>
-  <button data-t="plan">പ്ലാൻ</button>
-  <button data-t="detox">ഡിറ്റോക്സ്</button>
-  <button data-t="books">പുസ്തകം</button>
-  <button data-t="weight">വെയ്റ്റ്</button>
+  <button data-t="today" class="on">Today</button>
+  <button data-t="plan">Plan</button>
+  <button data-t="detox">Detox</button>
+  <button data-t="books">Books</button>
+  <button data-t="weight">Weight</button>
 </div>
 
 <script>
-var PRAY=["തഹജ്ജുദ്","സുബ്ഹ്","ളുഹ്ർ","അസ്ർ","മഗ്രിബ്","ഇശാ"];
-var BODY=[["wo","ഇന്നത്തെ വർക്കൗട്ട് ചെയ്തു"],["walk","നടത്തം 30+ മിനിറ്റ് / 8000 സ്റ്റെപ്"],["water","വെള്ളം 3 ലിറ്റർ"],["prot","പ്രോട്ടീൻ ഭക്ഷണം"],["sleep","7–8 മണിക്കൂർ ഉറക്കം"],["nojunk","ജങ്ക് / പഞ്ചസാര ഒഴിവാക്കി"]];
-var PHONE=[["രാവിലെ ഉണർന്ന് ആദ്യ 1 മണിക്കൂർ ഫോൺ തൊട്ടില്ല"],["നിസ്കാര സമയത്ത് ഫോൺ മറ്റൊരു മുറിയിൽ / സൈലൻ്റ്"],["ടൈം പാസ് സ്ക്രോളിംഗ് 1 മണിക്കൂറിൽ താഴെ"],["രാത്രി ഉറങ്ങും 1 മണിക്കൂർ മുമ്പ് ഫോൺ മാറ്റി (ബെഡിൽ ഫോൺ ഇല്ല)"],["ഇന്ന് ഫോൺ ഇല്ലാതെ 1 കാര്യം ചെയ്തു (നടത്തം/വായന/സംസാരം)"]];
+var PRAY=["Tahajjud","Fajr","Dhuhr","Asr","Maghrib","Isha"];
+var BODY=["Completed today's workout","Walk 30+ min / 8000 steps","Water 3 litres","Protein-rich food","Slept 7–8 hours","Avoided junk and sugar"];
+var PHONE=["No phone for the first hour after waking","Phone away / silent during prayers","Time-pass scrolling under 1 hour","Phone away 1 hour before sleep (not in bed)","Did one thing today without the phone (walk / read / talk)"];
 var PLAN=[
- ["ഞായർ","റെസ്റ്റ് + ലൈറ്റ് സ്ട്രെച്ചിംഗ് + നടത്തം",[]],
- ["തിങ്കൾ","Push (നെഞ്ച്, തോൾ, ട്രൈസെപ്സ്)",["പുഷ്അപ്പ് 4×10–15","പൈക്ക് പുഷ്അപ്പ് 3×8–10","കസേര ഡിപ്സ് 3×10–12","പ്ലാങ്ക് 3×30–45 സെ"]],
- ["ചൊവ്വ","Legs (കാലുകൾ)",["സ്ക്വാറ്റ് 4×20","ലഞ്ച് 3×12 (ഓരോ കാൽ)","ഗ്ലൂട്ട് ബ്രിഡ്ജ് 3×15","കാഫ് റെയ്സ് 3×20"]],
- ["ബുധൻ","നടത്തം 45 മിനിറ്റ് + Core",["ക്രഞ്ച് 3×20","ലെഗ് റെയ്സ് 3×12","മൗണ്ടൻ ക്ലൈംബർ 3×30 സെ","സൈഡ് പ്ലാങ്ക് 2×30 സെ"]],
- ["വ്യാഴം","Pull (പുറം, കൈ) - ടേബിൾ/ടവൽ വഴി",["ഇൻവേർട്ടഡ് റോ (ബലമുള്ള ടേബിളിന് കീഴിൽ) 4×8–10","സൂപ്പർമാൻ ഹോൾഡ് 3×12","ഡയമണ്ട് പുഷ്അപ്പ് 3×8","ബാഗ്/ബോട്ടിൽ ബൈസെപ്സ് കേൾ 3×12"]],
- ["വെള്ളി","Full body",["ബർപ്പി 4×8","സ്ക്വാറ്റ് ജമ്പ് 3×12","പുഷ്അപ്പ് 3×max","പ്ലാങ്ക് 3×45 സെ"]],
- ["ശനി","നീണ്ട നടത്തം 60 മിനിറ്റ് + സ്ട്രെച്ചിംഗ്",[]]
+ ["Sunday","Rest + light stretching + walk",[]],
+ ["Monday","Push (chest, shoulders, triceps)",["Push-ups 4×10–15","Pike push-ups 3×8–10","Chair dips 3×10–12","Plank 3×30–45s"]],
+ ["Tuesday","Legs",["Squats 4×20","Lunges 3×12 each leg","Glute bridge 3×15","Calf raises 3×20"]],
+ ["Wednesday","45-min walk + Core",["Crunches 3×20","Leg raises 3×12","Mountain climbers 3×30s","Side plank 2×30s each"]],
+ ["Thursday","Pull (back, arms)",["Inverted row under a sturdy table 4×8–10","Superman hold 3×12","Diamond push-ups 3×8","Bag/bottle biceps curl 3×12"]],
+ ["Friday","Full body",["Burpees 4×8","Jump squats 3×12","Push-ups 3×max","Plank 3×45s"]],
+ ["Saturday","Long walk 60 min + stretching",[]]
 ];
 function $(i){return document.getElementById(i)}
-var mem={};
 function ld(){try{var s=localStorage.getItem("alphaTracker");if(s)return JSON.parse(s)}catch(e){}return null}
-function sv(d){try{localStorage.setItem("alphaTracker",JSON.stringify(d))}catch(e){mem=d}}
+function sv(d){try{localStorage.setItem("alphaTracker",JSON.stringify(d))}catch(e){}}
 var D=ld()||{days:{},weights:[]};
 function key(dt){var y=dt.getFullYear(),m=("0"+(dt.getMonth()+1)).slice(-2),d=("0"+dt.getDate()).slice(-2);return y+"-"+m+"-"+d}
 var today=new Date(),TK=key(today);
-function day(k){if(!D.days[k])D.days[k]={p:[],b:[],t:["","",""],tc:[0,0,0]};return D.days[k]}
+function day(k){if(!D.days[k])D.days[k]={p:[],b:[],f:[],t:["","",""],tc:[0,0,0]};var d=D.days[k];if(!d.f)d.f=[];return d}
 function score(k){var d=D.days[k];if(!d)return 0;var tot=PRAY.length+BODY.length+PHONE.length+3;var n=(d.p||[]).filter(Boolean).length+(d.b||[]).filter(Boolean).length+(d.f||[]).filter(Boolean).length+(d.tc||[]).filter(Boolean).length;return Math.round(n*100/tot)}
+function rowH(id,c,t){return '<div class="row '+(c?"done":"")+'"><input type="checkbox" id="'+id+'" '+(c?"checked":"")+'><label for="'+id+'">'+t+'</label></div>'}
 function render(){
-  var dn=["ഞായർ","തിങ്കൾ","ചൊവ്വ","ബുധൻ","വ്യാഴം","വെള്ളി","ശനി"][today.getDay()];
-  $("date").textContent=dn+", "+today.getDate()+"/"+(today.getMonth()+1)+"/"+today.getFullYear();
-  var d=day(TK),h="";if(!d.f)d.f=[];
-  PRAY.forEach(function(n,i){var c=d.p[i]?"checked":"";h+='<div class="row '+(c?"done":"")+'"><input type="checkbox" id="p'+i+'" '+c+'><label for="p'+i+'">'+n+'</label></div>'});
-  $("prayers").innerHTML=h;
-  h="";
-  BODY.forEach(function(n,i){var c=d.b[i]?"checked":"";h+='<div class="row '+(c?"done":"")+'"><input type="checkbox" id="b'+i+'" '+c+'><label for="b'+i+'">'+n[1]+'</label></div>'});
-  $("body").innerHTML=h;
-  h="";PHONE.forEach(function(n,i){var c=d.f[i]?"checked":"";h+='<div class="row '+(c?"done":"")+'"><input type="checkbox" id="f'+i+'" '+c+'><label for="f'+i+'">'+n[0]+'</label></div>'});
-  $("phone").innerHTML=h;$("stIn").value=d.st||"";
-  var pl=PLAN[today.getDay()];
-  $("todayPlan").textContent="ഇന്ന്: "+pl[1];
-  h="";
-  for(var i=0;i<3;i++){var c=d.tc[i]?"checked":"";h+='<div class="row"><input type="checkbox" id="tc'+i+'" '+c+'><input type="text" id="t'+i+'" placeholder="ടാസ്ക് '+(i+1)+'" value="'+(d.t[i]||"").replace(/"/g,"&quot;")+'"></div>'}
+  var DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  $("date").textContent=DN[today.getDay()]+", "+today.getDate()+"/"+(today.getMonth()+1)+"/"+today.getFullYear();
+  var d=day(TK),h="";
+  PRAY.forEach(function(n,i){h+=rowH("p"+i,d.p[i],n)});$("prayers").innerHTML=h;
+  h="";BODY.forEach(function(n,i){h+=rowH("b"+i,d.b[i],n)});$("body").innerHTML=h;
+  h="";PHONE.forEach(function(n,i){h+=rowH("f"+i,d.f[i],n)});$("phone").innerHTML=h;
+  $("stIn").value=d.st||"";
+  $("todayPlan").textContent="Today: "+PLAN[today.getDay()][1];
+  h="";for(var i=0;i<3;i++){var c=d.tc[i]?"checked":"";h+='<div class="row"><input type="checkbox" id="tc'+i+'" '+c+'><input type="text" id="t'+i+'" placeholder="Task '+(i+1)+'" value="'+(d.t[i]||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")+'"></div>'}
   $("tasks").innerHTML=h;
   var sc=score(TK);$("bar").style.width=sc+"%";$("sToday").textContent=sc+"%";
   var st=0,dt=new Date(today);if(score(key(dt))<70)dt.setDate(dt.getDate()-1);
   while(score(key(dt))>=70){st++;dt.setDate(dt.getDate()-1)}
   $("sStreak").textContent=st;
-  var ws=0,dd="";var s0=new Date(today);s0.setDate(s0.getDate()-s0.getDay());
-  var short=["ഞാ","തി","ചൊ","ബു","വ്യാ","വെ","ശ"];
-  for(var j=0;j<7;j++){var x=new Date(s0);x.setDate(s0.getDate()+j);var v=score(key(x));ws+=v;dd+='<div class="d"><i><u style="height:'+v+'%"></u></i>'+short[j]+'</div>'}
+  var ws=0,dd="",s0=new Date(today);s0.setDate(s0.getDate()-s0.getDay());var sh=["S","M","T","W","T","F","S"];
+  for(var j=0;j<7;j++){var x=new Date(s0);x.setDate(s0.getDate()+j);var v=score(key(x));ws+=v;dd+='<div class="d"><i><u style="height:'+v+'%"></u></i>'+sh[j]+'</div>'}
   $("days").innerHTML=dd;$("sWeek").textContent=Math.round(ws/7)+"%";
-  var pp="";
-  PLAN.forEach(function(p){pp+='<div class="ex"><b>'+p[0]+'</b> - '+p[1]+(p[2].length?'<br>'+p[2].join(" · "):"")+'</div>'});
+  var pp="";PLAN.forEach(function(p){pp+='<div class="ex"><b>'+p[0]+'</b> - '+p[1]+(p[2].length?'<br>'+p[2].join(" · "):"")+'</div>'});
   $("plan").innerHTML=pp;
   var wl="";D.weights.slice().reverse().forEach(function(w){wl+='<div class="w"><span>'+w[0]+'</span><b>'+w[1]+' kg</b></div>'});
-  $("wList").innerHTML=wl||'<div class="sub">ഇതുവരെ എൻട്രി ഇല്ല</div>';
+  $("wList").innerHTML=wl||'<div class="sub">No entries yet</div>';
   updC();
 }
 document.addEventListener("change",function(e){
   var id=e.target.id,d=day(TK);
-  if(id[0]==="p"){d.p[+id.slice(1)]=e.target.checked}
-  else if(id.slice(0,2)==="tc"){d.tc[+id.slice(2)]=e.target.checked?1:0}
-  else if(id[0]==="b"){d.b[+id.slice(1)]=e.target.checked}
-  else if(id[0]==="f"){if(!d.f)d.f=[];d.f[+id.slice(1)]=e.target.checked}
+  if(/^p\d$/.test(id)){d.p[+id.slice(1)]=e.target.checked}
+  else if(/^tc\d$/.test(id)){d.tc[+id.slice(2)]=e.target.checked?1:0}
+  else if(/^b\d$/.test(id)){d.b[+id.slice(1)]=e.target.checked}
+  else if(/^f\d$/.test(id)){d.f[+id.slice(1)]=e.target.checked}
   else return;
   sv(D);render();
 });
-document.addEventListener("input",function(e){var id=e.target.id;if(id==="fpIn"){day(TK).fp=e.target.value;sv(D);return}if(id==="stIn"){day(TK).st=parseInt(e.target.value)||0;sv(D);return}if(/^t\d$/.test(id)){day(TK).t[+id[1]]=e.target.value;sv(D)}});
+document.addEventListener("input",function(e){var id=e.target.id;
+  if(id==="fpIn"){day(TK).fp=e.target.value;sv(D);return}
+  if(id==="stIn"){day(TK).st=parseInt(e.target.value)||0;sv(D);return}
+  if(/^t\d$/.test(id)){day(TK).t[+id[1]]=e.target.value;sv(D)}});
 $("wBtn").onclick=function(){var v=parseFloat($("wIn").value);if(!v)return;D.weights.push([TK,v]);$("wIn").value="";sv(D);render()};
 document.querySelectorAll(".nav button").forEach(function(b){b.onclick=function(){
   document.querySelectorAll(".nav button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
@@ -199,8 +212,8 @@ document.querySelectorAll(".nav button").forEach(function(b){b.onclick=function(
 
 var FT={mode:"f",end:0,left:1500,run:false,t:null};
 function fmt(x){return("0"+Math.floor(x/60)).slice(-2)+":"+("0"+(x%60)).slice(-2)}
-function updC(){var d=day(TK);$("ftR").textContent="ഇന്നത്തെ ഫോക്കസ് റൗണ്ട്: "+(d.fr||0);$("ugC").textContent="എടുക്കാതെ ജയിച്ചത്: "+(d.ug||0)+"  |  എടുത്തത്: "+(d.gv||0);$("fpIn").value=d.fp||""}
-function ftShow(){$("ftT").textContent=fmt(FT.left);$("ftM").textContent=FT.mode==="f"?"ഫോക്കസ് 25 മിനിറ്റ്":"ബ്രേക്ക് 5 മിനിറ്റ്";$("ftB").textContent=FT.run?"നിർത്തുക":"തുടങ്ങുക"}
+function updC(){var d=day(TK);$("ftR").textContent="Focus rounds today: "+(d.fr||0);$("ugC").textContent="Resisted: "+(d.ug||0)+"   |   Picked up: "+(d.gv||0);$("fpIn").value=d.fp||""}
+function ftShow(){$("ftT").textContent=fmt(FT.left);$("ftM").textContent=FT.mode==="f"?"Focus 25 min":"Break 5 min";$("ftB").textContent=FT.run?"Pause":"Start"}
 function tick(){var l=Math.max(0,Math.round((FT.end-Date.now())/1000));FT.left=l;$("ftT").textContent=fmt(l);
   if(l<=0){clearInterval(FT.t);FT.run=false;try{if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(e){}
     if(FT.mode==="f"){var d=day(TK);d.fr=(d.fr||0)+1;sv(D);FT.mode="b";FT.left=300}else{FT.mode="f";FT.left=1500}
@@ -209,15 +222,16 @@ $("ftB").onclick=function(){if(FT.run){clearInterval(FT.t);FT.run=false}else{FT.
 $("ftR2").onclick=function(){clearInterval(FT.t);FT.run=false;FT.mode="f";FT.left=1500;ftShow()};
 $("ugB").onclick=function(){var d=day(TK);d.ug=(d.ug||0)+1;sv(D);updC()};
 $("gvB").onclick=function(){var d=day(TK);d.gv=(d.gv||0)+1;sv(D);updC()};
+
 var db=null;
-function idb(cb){if(db)return cb(db);try{var q=indexedDB.open("myrules",1);q.onupgradeneeded=function(){q.result.createObjectStore("books",{keyPath:"id"})};q.onsuccess=function(){db=q.result;cb(db)};q.onerror=function(){$("bkMsg").textContent="സ്റ്റോറേജ് തുറക്കാൻ പറ്റിയില്ല"}}catch(e){$("bkMsg").textContent="ഈ ബ്രൗസറിൽ സ്റ്റോറേജ് ലഭ്യമല്ല"}}
+function idb(cb){if(db)return cb(db);try{var q=indexedDB.open("myrules",1);q.onupgradeneeded=function(){q.result.createObjectStore("books",{keyPath:"id"})};q.onsuccess=function(){db=q.result;cb(db)};q.onerror=function(){$("bkMsg").textContent="Could not open storage"}}catch(e){$("bkMsg").textContent="Storage not available in this browser"}}
 function bPut(b,cb){idb(function(x){var t=x.transaction("books","readwrite");t.objectStore("books").put(b);t.oncomplete=function(){if(cb)cb()}})}
 function bAll(cb){idb(function(x){var q=x.transaction("books").objectStore("books").getAll();q.onsuccess=function(){cb(q.result)}})}
 function bDel(id,cb){idb(function(x){var t=x.transaction("books","readwrite");t.objectStore("books").delete(id);t.oncomplete=cb})}
 function bGet(id,cb){idb(function(x){var q=x.transaction("books").objectStore("books").get(id);q.onsuccess=function(){cb(q.result)}})}
-function bList(){bAll(function(a){var L=$("bkList");L.innerHTML="";if(!a.length){L.innerHTML='<div class="sub" style="margin-top:8px">ഇതുവരെ പുസ്തകങ്ങൾ ഇല്ല</div>';return}
+function bList(){bAll(function(a){var L=$("bkList");L.innerHTML="";if(!a.length){L.innerHTML='<div class="sub" style="margin-top:8px">No books yet</div>';return}
   a.sort(function(x,y){return y.id-x.id}).forEach(function(b){var r=document.createElement("div");r.className="bk";var n=document.createElement("span");n.textContent=b.name+" ("+b.type+")"+(b.type==="txt"&&b.pos?" - "+Math.round(b.pos*100)+"%":"");r.appendChild(n);
-    var o=document.createElement("button");o.textContent="തുറക്കുക";o.onclick=function(){openBook(b.id)};r.appendChild(o);
+    var o=document.createElement("button");o.textContent="Open";o.onclick=function(){openBook(b.id)};r.appendChild(o);
     var x=document.createElement("button");x.className="btn2";x.textContent="🗑";x.onclick=function(){bDel(b.id,bList)};r.appendChild(x);L.appendChild(r)})})}
 var cur=null,fs=parseInt((function(){try{return localStorage.getItem("rfs")}catch(e){return 0}})())||19;
 function openBook(id){bGet(id,function(b){if(!b)return;
@@ -229,12 +243,13 @@ $("rBody").onscroll=function(){if(!cur)return;clearTimeout(sT);sT=setTimeout(fun
 $("rX").onclick=function(){$("reader").style.display="none";cur=null;bList()};
 function setFs(v){fs=Math.max(14,Math.min(34,v));$("rBody").style.fontSize=fs+"px";try{localStorage.setItem("rfs",fs)}catch(e){}}
 $("rM").onclick=function(){setFs(fs-2)};$("rP").onclick=function(){setFs(fs+2)};
-$("bkFile").onchange=function(e){var f=e.target.files[0];if(!f)return;var ext=(f.name.split(".").pop()||"").toLowerCase();var id=Date.now();$("bkMsg").textContent="ചേർക്കുന്നു...";
-  if(ext==="txt"){f.text().then(function(t){bPut({id:id,name:f.name.replace(/\.txt$/i,""),type:"txt",text:t,pos:0},function(){$("bkMsg").textContent="ചേർത്തു ✅";bList()})})}
-  else if(ext==="pdf"||ext==="epub"){bPut({id:id,name:f.name.replace(/\.(pdf|epub)$/i,""),type:ext,blob:f},function(){$("bkMsg").textContent=ext==="epub"?"EPUB സേവ് ആയി. തുറക്കുമ്പോൾ ഫോണിലെ റീഡർ ആപ്പ് (ഉദാ: Google Play Books) തിരഞ്ഞെടുക്കുക.":"ചേർത്തു ✅";bList()})}
-  else{$("bkMsg").textContent="ഈ ഫയൽ തരം പറ്റില്ല (.txt, .pdf, .epub മാത്രം)"}
+$("bkFile").onchange=function(e){var f=e.target.files[0];if(!f)return;var ext=(f.name.split(".").pop()||"").toLowerCase();var id=Date.now();$("bkMsg").textContent="Adding...";
+  if(ext==="txt"){f.text().then(function(t){bPut({id:id,name:f.name.replace(/\.txt$/i,""),type:"txt",text:t,pos:0},function(){$("bkMsg").textContent="Added ✅";bList()})})}
+  else if(ext==="pdf"||ext==="epub"){bPut({id:id,name:f.name.replace(/\.(pdf|epub)$/i,""),type:ext,blob:f},function(){$("bkMsg").textContent=ext==="epub"?"EPUB saved. When opening, choose a reader app such as Google Play Books.":"Added ✅";bList()})}
+  else{$("bkMsg").textContent="Unsupported file (.txt, .pdf, .epub only)"}
   e.target.value=""};
-$("pBtn").onclick=function(){var t=$("pText").value.trim(),n=$("pTitle").value.trim()||"പേരില്ലാത്തത്";if(!t)return;bPut({id:Date.now(),name:n,type:"txt",text:t,pos:0},function(){$("pText").value="";$("pTitle").value="";$("bkMsg").textContent="ചേർത്തു ✅";bList()})};
+$("pBtn").onclick=function(){var t=$("pText").value.trim(),n=$("pTitle").value.trim()||"Untitled";if(!t)return;bPut({id:Date.now(),name:n,type:"txt",text:t,pos:0},function(){$("pText").value="";$("pTitle").value="";$("bkMsg").textContent="Added ✅";bList()})};
+$("bkAdd").onclick=function(){$("bkFile").click()};
 bList();
 render();
 try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js")}catch(e){}
